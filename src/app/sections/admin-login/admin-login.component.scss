@@ -1,0 +1,59 @@
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #fff8f0 60%, #ffe1bb 100%);
+}
+
+.login-card {
+  padding: 2.5rem 2.5rem 2rem 2.5rem;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(200, 72, 0, 0.12);
+  background: #fffefc;
+
+  h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+    color: #c04800;
+    letter-spacing: 1px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .mat-form-field {
+    width: 100%;
+    background: #fffaf4;
+    border-radius: 10px;
+  }
+
+  button {
+    margin-top: 0.5rem;
+    background: linear-gradient(90deg, #ffb367, #ff7e5f);
+    color: #fff;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 25px;
+    box-shadow: 0 2px 12px rgba(255, 160, 100, 0.16);
+
+    &:hover {
+      background: linear-gradient(90deg, #ffb367 70%, #ff9b7e);
+    }
+  }
+
+  .error {
+    color: #d32f2f;
+    background: #fff4f4;
+    padding: 0.7rem;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1rem;
+    margin-top: 1rem;
+  }
+}

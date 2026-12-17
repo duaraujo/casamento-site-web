@@ -1,0 +1,12 @@
+<section id="galeria" class="galeria section">
+  <h2>Em breve ... Galeria da Festa 📸</h2>
+  <div class="grid">
+    <div class="item" *ngFor="let p of photos" (click)="openDialog(p)">
+      <img [src]="cdnUrl(p)" loading="lazy" [alt]="p.object_name" />
+    </div>
+  </div>
+
+  <div class="load-more" *ngIf="hasMore">
+    <button mat-stroked-button (click)="loadMore()">Carregar mais</button>
+  </div>
+</section>

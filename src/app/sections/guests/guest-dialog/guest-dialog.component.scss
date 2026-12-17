@@ -1,0 +1,79 @@
+// .guest-form {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 1.2rem;
+//   min-width: 300px;
+
+//   .full-width {
+//     width: 100%;
+//   }
+//   .dialog-actions {
+//     display: flex;
+//     justify-content: flex-end;
+//     gap: 1rem;
+//     margin-top: 1.2rem;
+//   }
+// }
+
+.guest-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 310px;
+  max-width: 480px;
+
+  mat-dialog-content {
+    padding-bottom: 8px;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: space-between;
+
+    .form-field {
+      flex: 1 1 200px;
+      min-width: 130px;
+    }
+
+    .form-field.small {
+      max-width: 110px;
+    }
+
+    .checkbox-confirmado {
+      align-self: center;
+      margin-left: 8px;
+      min-width: 120px;
+    }
+  }
+
+  .error-message {
+    color: #e53935;
+    font-size: 0.95rem;
+    padding-top: 0.5rem;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .guest-form {
+    max-width: 98vw;
+    min-width: unset;
+    .form-row {
+      flex-direction: column;
+      gap: 0;
+      .form-field,
+      .form-field.small {
+        max-width: 100%;
+        min-width: unset;
+      }
+      .checkbox-confirmado {
+        margin-left: 0;
+        min-width: unset;
+        align-self: flex-start;
+      }
+    }
+  }
+}

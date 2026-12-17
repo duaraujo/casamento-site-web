@@ -1,0 +1,78 @@
+.cerimonia {
+    background: #fefaf6;
+    text-align: justify;
+  
+    p{
+      text-align: justify;
+    }
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      color: #a45c00;
+    }
+  
+    .cerimonia-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+  
+      .cerimonia-texto {
+        max-width: 600px;
+        font-size: 1.2rem;
+        color: #444;
+        text-align: center;
+  
+        .detalhes {
+          margin-top: 1.5rem;
+  
+          p {
+            margin: 0.5rem 0;
+          }
+  
+          .btn-mapa {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.5rem 1.25rem;
+            background: #c67100;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+  
+            &:hover {
+              background: #a45c00;
+            }
+          }
+        }
+      }
+  
+      .cerimonia-img img {
+        max-width: 320px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      }
+    }
+  
+    @media (min-width: 768px) {
+      .cerimonia-content {
+        flex-direction: row;
+        justify-content: center;
+        align-items: flex-start;
+        text-align: left;
+  
+        .cerimonia-texto {
+          text-align: left;
+        }
+  
+        .cerimonia-img {
+          margin-left: 40px;
+        }
+      }
+    }
+  }
+
+  .section {
+    padding: 60px 20px;
+    text-align: center;
+  }

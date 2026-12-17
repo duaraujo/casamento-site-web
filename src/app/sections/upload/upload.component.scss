@@ -1,0 +1,41 @@
+.upload.section {
+  background: #fffaf4;
+  padding: 40px 20px;
+  text-align: center;
+
+  h2 { color: #c67100; margin-bottom: .5rem; }
+  p { color: #444; }
+
+  .dropzone {
+    border: 2px dashed #c67100;
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 1rem auto 2rem;
+    max-width: 800px;
+    background: #fff6f2;
+  }
+
+  .previews {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    max-width: 1000px;
+    margin: 0 auto;
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+
+      img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+      .meta { padding: .75rem; display: grid; gap: .5rem; }
+      .name { font-weight: 600; color: #c67100; }
+      .ok { color: #2e7d32; font-weight: 600; }
+    }
+  }
+
+  .actions { margin-top: 1rem; }
+}

@@ -1,0 +1,48 @@
+.footer {
+    background-color: #fff8f0;
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 1px solid #eee;
+  
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+  
+      .names {
+        font-size: 1.5rem;
+        color: #c67100;
+        font-family: 'Great Vibes', cursive;
+      }
+  
+      .date {
+        color: #666;
+        margin: 0.5rem 0;
+      }
+  
+      .social-icons {
+        margin: 1rem 0;
+  
+        a {
+          margin: 0 10px;
+          display: inline-block;
+  
+          img {
+            width: 24px;
+            height: 24px;
+            filter: brightness(0.6);
+            transition: filter 0.3s;
+  
+            &:hover {
+              filter: brightness(1);
+            }
+          }
+        }
+      }
+  
+      .credit {
+        font-size: 0.9rem;
+        color: #999;
+      }
+    }
+  }
+  

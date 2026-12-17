@@ -1,0 +1,21 @@
+<section id="message" class="section mensagens">
+  <h2>💌 Deixe sua mensagem</h2>
+  <p class="intro">Queremos guardar suas palavras com carinho! Escreva algo especial para nós ♥</p>
+
+  <form (ngSubmit)="enviarMensagem()" #mensagemForm="ngForm" class="form-mensagem">
+    <input type="text" placeholder="Seu nome" name="nome" [(ngModel)]="novaMensagem.nome" required />
+    <textarea placeholder="Sua mensagem" name="texto" [(ngModel)]="novaMensagem.texto" required></textarea>
+    <button type="submit" [disabled]="mensagemForm.invalid">Enviar mensagem</button>
+  </form>
+
+  <div *ngIf="sucesso" class="mensagem-feedback sucesso">✅ Sua mensagem foi enviada com carinho!</div>
+  <div *ngIf="erro" class="mensagem-feedback erro">❌ Ocorreu um erro. Tente novamente mais tarde.</div>
+
+  <div *ngIf="mensagens.length > 0" class="mensagens-recebidas">
+    <h3>Mensagens recebidas</h3>
+    <div class="mensagem" *ngFor="let msg of mensagens">
+      <p class="texto">“{{ msg.texto }}”</p>
+      <p class="autor">– {{ msg.nome }}</p>
+    </div>
+  </div>
+</section>

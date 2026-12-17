@@ -1,0 +1,32 @@
+<section id="presentes" class="section lista-presentes">
+  <h2>Lista de Presentes</h2>
+  <p class="intro">Você pode nos presentear com algo especial! Qualquer contribuição será recebida com muito carinho. 💝
+  </p>
+
+  <div class="gift-grid">
+    <div class="gift-card" *ngFor="let presente of presentes">
+      <img [src]="presente.imagem" loading="lazy" [alt]="presente.titulo" />
+      <h3>{{ presente.titulo }}</h3>
+      <p><i>{{ presente.descricao }}</i></p>
+      <div class="preco">R$ {{ presente.valor }}</div>
+
+      <!-- Se ainda pode comprar -->
+      <ng-container *ngIf="presente.habilitado; else comprado">
+        <button mat-button color="primary" (click)="openPixDialog(presente)">
+          Presentear
+        </button>
+
+      </ng-container>
+
+      <ng-template #comprado>
+        <div class="comprado-label">🎁 Comprado</div>
+        <mat-progress-bar *ngIf="presente.quantidadeDisponivel !== undefined" mode="determinate"
+          [value]="(1 - presente.quantidadeDisponivel / presente.quantidade) * 100" color="accent"
+          class="barra-concluida">
+        </mat-progress-bar>
+      </ng-template>
+
+
+    </div>
+  </div>
+</section>

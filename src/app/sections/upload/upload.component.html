@@ -1,0 +1,28 @@
+<section id="upload" class="upload section">
+  <h2>Em breve ... Envie suas fotos da festa 💛</h2>
+  <p>Selecione até 10 imagens. Tamanho máx: 10 MB por foto.</p>
+
+  <div class="dropzone" (drop)="onDrop($event)" (dragover)="onDragOver($event)">
+    <p>Arraste e solte as fotos aqui ou</p>
+    <button mat-raised-button color="primary" (click)="fileInput.click()">Escolher fotos</button>
+    <input #fileInput type="file" accept="image/*" multiple hidden (change)="onFileSelect($event)" />
+  </div>
+
+  <div class="previews" *ngIf="files.length">
+    <div class="card" *ngFor="let f of files; let i = index">
+      <img [src]="f.preview" [alt]="f.file.name" />
+      <div class="meta">
+        <div class="name">{{ f.file.name }}</div>
+        <mat-progress-bar *ngIf="f.progress < 100" mode="determinate" [value]="f.progress"></mat-progress-bar>
+        <div class="ok" *ngIf="f.progress === 100">Enviado ✅</div>
+        <button mat-stroked-button color="warn" (click)="remove(i)" [disabled]="f.uploading">Remover</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <!-- <button mat-flat-button color="primary" (click)="startUpload()" [disabled]="!files.length || uploading">
+      Enviar agora
+    </button> -->
+  </div>
+</section>

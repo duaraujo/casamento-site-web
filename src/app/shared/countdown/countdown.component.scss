@@ -1,0 +1,211 @@
+.countdown-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Centralizar o contador se não houver logo */
+  flex-wrap: wrap;
+  width: 100%; /* Alterado de max-width para width para consistência */
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); /* Ângulo do gradiente ajustado */
+  padding: 2rem; /* Aumentar um pouco o padding */
+  gap: 1.5rem; /* Ajustar o gap se necessário */
+  box-sizing: border-box;
+  color: #fff;
+  backdrop-filter: blur(8px); /* Aumentar um pouco o blur */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); /* Sombra mais suave e pronunciada */
+  //border-radius: 12px; /* Adicionar bordas arredondadas à barra */
+  //margin-bottom: 2rem; /* Adicionar margem inferior para separação */
+}
+
+/* Se você tiver um logo, pode manter este estilo ou ajustá-lo */
+.countdown-bar .logo-countdown {
+  max-width: 180px;
+  width: 100%;
+  height: auto;
+  flex: 0 0 180px; /* Ajustar para não crescer/encolher tanto se houver outros elementos */
+  align-self: center; /* Alinhar o logo verticalmente */
+}
+
+.countdown-wrapper {
+  flex: 1 1 auto; /* Permitir que o wrapper cresça e encolha conforme necessário */
+  display: flex;
+  align-items: stretch; /* Alinhar os segmentos de tempo para terem a mesma altura */
+  justify-content: center; /* Centralizar os segmentos de tempo */
+  gap: 0.8rem; /* Espaçamento entre os segmentos de tempo */
+  text-align: center;
+}
+
+.time-segment {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.2); /* Fundo translúcido para os cartões */
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  min-width: 80px; /* Largura mínima para cada segmento */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.time-segment:hover {
+  transform: translateY(-5px); /* Efeito sutil ao passar o mouse */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.time-value {
+  font-family: 'Poppins', 'Montserrat', sans-serif; /* Fontes mais modernas e elegantes */
+  font-size: 2.8rem; /* Tamanho maior para os números */
+  font-weight: 700; /* Peso da fonte mais forte */
+  color: #8c3b00; /* Cor mais escura e elegante, ajustada do seu #c04800 original */
+  line-height: 1.2;
+}
+
+.time-label {
+  font-family: 'Poppins', 'Montserrat', sans-serif;
+  font-size: 0.8rem; /* Tamanho menor para os rótulos */
+  color: #a0522d; /* Cor complementar para os rótulos */
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 0.3rem;
+}
+
+.time-separator {
+  font-family: 'Poppins', 'Montserrat', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.7); /* Cor do separador mais suave */
+  align-self: center; /* Alinhar verticalmente com os segmentos */
+  padding: 0 0.3rem;
+  line-height: 1; /* Ajustar para melhor alinhamento vertical */
+}
+
+/* Responsividade (Exemplo) */
+@media (max-width: 768px) {
+  .countdown-bar {
+    flex-direction: column; /* Empilhar logo e contador em telas menores */
+    padding: 1.5rem;
+  }
+
+  .countdown-wrapper {
+    gap: 0.5rem;
+  }
+
+  .time-segment {
+    padding: 0.8rem 1rem;
+    min-width: 65px;
+  }
+
+  .time-value {
+    font-size: 2rem;
+  }
+
+  .time-label {
+    font-size: 0.7rem;
+  }
+
+  .time-separator {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .countdown-wrapper {
+    /* Para telas muito pequenas, você pode querer que cada segmento ocupe mais espaço
+       ou até mesmo quebrar em duas linhas, mas isso exigiria mais ajustes.
+       Por agora, vamos reduzir o gap e o padding. */
+    gap: 0.3rem;
+    flex-wrap: wrap; /* Permitir quebra de linha se necessário */
+    justify-content: space-around; /* Distribuir melhor se quebrar a linha */
+  }
+  .time-segment {
+    padding: 0.6rem 0.8rem;
+    min-width: 55px;
+    margin-bottom: 0.5rem; /* Adicionar margem se quebrar a linha */
+  }
+  .time-value {
+    font-size: 1.6rem;
+  }
+  .time-label {
+    font-size: 0.6rem;
+  }
+  .time-separator {
+    font-size: 1.5rem;
+    padding: 0 0.1rem; /* Reduzir padding do separador */
+  }
+}
+
+
+/* Responsividade Ajustada */
+@media (max-width: 768px) {
+  .countdown-bar {
+    flex-direction: column;
+    padding: 1.5rem 1rem; /* Reduzir padding lateral da barra */
+  }
+
+  .countdown-wrapper {
+    gap: 0.5rem; /* Reduzir gap entre segmentos */
+    width: 100%; /* Garantir que o wrapper use toda a largura disponível */
+  }
+
+  .time-segment {
+    padding: 0.8rem 1rem; /* Reduzir padding interno dos segmentos */
+    min-width: 70px; /* Reduzir um pouco a largura mínima */
+  }
+
+  .time-value {
+    font-size: 2.2rem; /* Reduzir tamanho da fonte dos números */
+  }
+
+  .time-label {
+    font-size: 0.7rem; /* Reduzir tamanho da fonte dos rótulos */
+  }
+
+  .time-separator {
+    font-size: 2rem; /* Reduzir tamanho dos separadores */
+    padding: 0 0.2rem; /* Reduzir padding dos separadores */
+  }
+}
+
+@media (max-width: 480px) {
+  .countdown-bar {
+    padding: 1rem 0.5rem; /* Reduzir ainda mais o padding da barra */
+  }
+
+  .countdown-wrapper {
+    gap: 0.2rem; /* Gap mínimo entre segmentos */
+    /* MUITO IMPORTANTE: garantir que não haja quebra de linha */
+    flex-wrap: nowrap;
+    justify-content: space-between; /* Ou center, se preferir os elementos mais juntos no centro */
+  }
+
+  .time-segment {
+    padding: 0.6rem 0.4rem; /* Padding interno mínimo para caber o conteúdo */
+    min-width: 0; /* Remover min-width para permitir encolhimento máximo */
+    flex-basis: 0; /* Permitir que flex-grow distribua o espaço */
+    flex-grow: 1; /* Fazer com que cada segmento ocupe espaço igualmente */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* Sombra menor */
+  }
+
+  .time-segment:hover { /* Remover hover em telas muito pequenas ou simplificar */
+    transform: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .time-value {
+    font-size: 1.4rem; /* Fonte significativamente menor */
+    /* Considere abreviar ou usar apenas o número se ficar muito apertado */
+  }
+
+  .time-label {
+    font-size: 0.55rem; /* Rótulos bem pequenos */
+    margin-top: 0.1rem;
+    letter-spacing: 0.2px; /* Menor espaçamento entre letras */
+    /* Opcional: ocultar rótulos se o espaço for extremamente limitado */
+    /* display: none; */
+  }
+
+  .time-separator {
+    font-size: 1.3rem; /* Separador menor */
+    padding: 0 0.1rem; /* Padding mínimo para o separador */
+    font-weight: 600;
+  }
+}

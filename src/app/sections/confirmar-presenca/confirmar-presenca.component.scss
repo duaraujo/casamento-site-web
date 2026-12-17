@@ -1,0 +1,62 @@
+.confirmacao {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px;
+
+  .titulo-confirmacao {
+    text-align: center;
+    color: #087e40;
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .subtexto {
+    text-align: center;
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 24px;
+  }
+
+  .form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .full-width {
+    width: 100%;
+  }
+
+  .checkbox-button-row {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+
+    mat-checkbox {
+      align-self: flex-start;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+
+      .botao-confirmar {
+        transition: background-color 0.3s ease-in-out;
+      }
+    }
+  }
+
+  @media (max-width: 600px) {
+    .checkbox-button-row {
+      flex-direction: column;
+      align-items: stretch;
+
+      .button-group {
+        justify-content: space-between;
+        flex-direction: row-reverse;
+      }
+    }
+  }
+}

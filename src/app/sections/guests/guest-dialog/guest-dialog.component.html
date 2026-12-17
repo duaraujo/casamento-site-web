@@ -1,0 +1,46 @@
+<h2 mat-dialog-title>
+  {{ data ? 'Editar Convidado' : 'Novo Convidado' }}
+</h2>
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="guest-form">
+  <mat-dialog-content>
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Nome *</mat-label>
+        <input matInput formControlName="name" required autocomplete="off" />
+      </mat-form-field>
+    </div>
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" autocomplete="off" />
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Telefone</mat-label>
+        <input matInput formControlName="phone" autocomplete="off" />
+      </mat-form-field>
+    </div>
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="form-field small">
+        <mat-label>Acompanhantes *</mat-label>
+        <input
+          matInput
+          type="number"
+          min="0"
+          formControlName="companions"
+          required
+        />
+      </mat-form-field>
+      <mat-checkbox formControlName="isConfirmed" class="checkbox-confirmado">
+        Confirmado
+      </mat-checkbox>
+    </div>
+    <div *ngIf="error" class="error-message">{{ error }}</div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-stroked-button type="button" (click)="onCancel()">Cancelar</button>
+    <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid || loading">
+      {{ loading ? 'Salvando...' : 'Salvar' }}
+    </button>
+  </mat-dialog-actions>
+</form>

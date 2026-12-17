@@ -1,0 +1,376 @@
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  transition: background-color 0.3s, box-shadow 0.3s;
+  height: 64px;
+
+  .logo {
+    font-family: "TAN Aegegan";
+    font-size: 2rem;
+    color: #770b15;
+    transition: color 0.3s;
+  }
+
+  .spacer {
+    flex: 1;
+  }
+
+  &.scrolled {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    .logo,
+    .menu-desktop a,
+    .dropdown-toggle {
+      color: #c04800;
+    }
+  }
+
+  .menu-desktop {
+    display: flex;
+    align-items: center;
+
+    a,
+    .dropdown-toggle {
+      color: #c04800;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-left: 1rem;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+  }
+
+  .mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #c04800;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+
+  &.scrolled .mobile-toggle {
+    color: #c67100;
+  }
+}
+
+// ----------------------------------------------------------------
+
+.navbar .menu-desktop {
+  a,
+  .dropdown-toggle {
+    font-family: "Quicksand", sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    color: #c04800;
+    margin-left: 1.5rem;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    transition: all 0.3s ease;
+    padding: 0.3rem 0;
+    position: relative;
+  }
+
+  a:hover,
+  .dropdown-toggle:hover {
+    color: #a53f00;
+  }
+
+  // Linha animada sutil ao passar o mouse
+  a::after,
+  .dropdown-toggle::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #a53f00;
+    transition: width 0.3s ease-in-out;
+  }
+
+  a:hover::after,
+  .dropdown-toggle:hover::after {
+    width: 100%;
+  }
+
+  display: flex;
+  align-items: center;
+  margin-left: auto; // ✅ isso alinha à direita
+}
+
+// -----------------------------------------------------------------
+
+/* DROPDOWN */
+.dropdown {
+  position: relative;
+
+  .dropdown-toggle::after {
+    content: " ▼";
+    font-size: 0.75rem;
+    transition: transform 0.3s;
+  }
+
+  &:hover .dropdown-toggle::after {
+    transform: rotate(180deg);
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: none;
+    flex-direction: column;
+    min-width: 180px;
+    overflow: hidden;
+    z-index: 200;
+
+    a {
+      display: block;
+      width: 100%;
+      padding: 0.75rem 1.25rem;
+      color: #333;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.3s;
+
+      &:hover {
+        background: #f2f2f2;
+      }
+    }
+  }
+
+  &:hover .dropdown-menu,
+  .dropdown-menu:hover {
+    display: flex;
+  }
+}
+
+/* MENU MOBILE */
+.menu-mobile {
+  position: fixed;
+  top: 64px;
+  right: 0;
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+  width: 250px;
+  height: calc(100vh - 64px);
+  background: white;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0;
+  z-index: 99;
+  transition: right 0.3s ease-in-out;
+
+  &.mobile-menu-open {
+    right: 0;
+    transform: translateX(0);
+  }
+
+  a {
+    padding: 1rem 1.5rem;
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid #eee;
+    transition: background 0.3s;
+
+    &:hover {
+      background: #f2f2f2;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+/* HERO */
+.hero {
+  margin-top: 64px; // empurra a imagem para baixo do menu fixo
+  height: calc(
+    100vh - 64px
+  ); // ajusta a altura real da hero para não ultrapassar a tela
+  background-image: url("/assets/Foto-185.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 30%);
+    z-index: 1;
+  }
+
+  .overlay {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+    border-radius: 12px;
+    color: #c04800;
+    max-width: 90%;
+
+    .logo-wrapper {
+      background: rgba(212, 212, 212, 0.6);
+      padding: 1.5rem 2.5rem;
+      border-radius: 12px;
+      display: inline-block;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .logo-image {
+      max-width: 300px;
+      display: block;
+      filter: drop-shadow(
+        0 2px 4px rgba(0, 0, 0, 0.4)
+      ); // Destaque sem fundo sólido
+    }
+  }
+}
+/* RESPONSIVIDADE */
+
+/* Ultrawide */
+
+@media (max-width: 768px) {
+  .countdown-bar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+
+    .logo-countdown {
+      max-width: 150px;
+    }
+
+    .countdown-wrapper {
+      text-align: center;
+
+      h2 {
+        font-size: 1.6rem;
+      }
+    }
+  }
+}
+
+@media (min-width: 1600px) {
+  .hero {
+    background-position: center 30%;
+  }
+}
+
+/* Tablets */
+@media (max-width: 991px) {
+  .navbar {
+    padding: 0 1rem;
+
+    .menu-desktop {
+      display: none;
+    }
+
+    .mobile-toggle {
+      display: block;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  .hero {
+    background-position: center 20%;
+  }
+
+  .hero .overlay {
+    padding: 1rem;
+
+    h1 {
+      font-size: 1.8rem;
+    }
+
+    .countdown-wrapper {
+      font-size: 1.2rem;
+      padding: 0.75rem 1.5rem;
+    }
+  }
+}
+
+/* Smartphones menores */
+@media (max-width: 480px) {
+  .hero {
+    height: auto;
+    background-position: center top;
+  }
+
+  .hero .overlay {
+    padding: 0.75rem;
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    .countdown-wrapper {
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+    }
+  }
+}
+
+@media (min-width: 2000px) {
+  .hero {
+    background-position: center 5%; // mostra mais do topo da imagem
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: auto;
+    min-height: 50vh;
+    padding: 2rem 0; // reduz padding
+    background-image: url("/assets/Foto-179.jpg");
+    .overlay {
+      padding: 1rem 0; // menos padding nas laterais
+      max-width: 100vw; // nunca passa da largura da tela
+    }
+    .logo-wrapper {
+      width: 100vw;
+      max-width: 100vw;
+      border-radius: 0px !important;
+      padding: 1.5rem 0.2rem; // padding horizontal mínimo
+      background: rgba(255, 255, 255, 0.9);
+    }
+    .logo-image {
+      max-width: 90vw;
+    }
+  }
+}

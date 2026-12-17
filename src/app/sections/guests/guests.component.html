@@ -1,0 +1,93 @@
+<section class="admin-section">
+  <!-- <div class="admin-header">
+    <mat-form-field class="search-field" appearance="outline">
+      <mat-label>Pesquisar convidado</mat-label>
+      <input matInput [(ngModel)]="searchTerm" (input)="filterGuests()" placeholder="Nome, email ou telefone" />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="openNewGuestDialog()">
+      + Novo convidado
+    </button>
+  </div> -->
+
+  <div class="admin-header">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Pesquisar convidado</mat-label>
+      <input matInput [(ngModel)]="searchTerm" (input)="onSearchChange()" placeholder="Nome, email ou telefone" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Confirmado?</mat-label>
+      <mat-select [(value)]="filterConfirmed" (selectionChange)="onConfirmedFilterChange($event.value)">
+        <mat-option value="">Todos</mat-option>
+        <mat-option value="confirmed">Sim</mat-option>
+        <mat-option value="notConfirmed">Não</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="sort-field">
+      <mat-label>Ordenar por</mat-label>
+      <mat-select [(value)]="sortOption" (selectionChange)="onSortChange($event.value)">
+        <mat-option value="id">ID</mat-option>
+        <mat-option value="name">Nome</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="openNewGuestDialog()">+ Novo convidado</button>
+  </div>
+
+
+
+  <!-- <mat-table [dataSource]="filteredGuests" class="guests-table mat-elevation-z2"> -->
+  <mat-table [dataSource]="dataSource" class="guests-table mat-elevation-z2" matSort>
+    <ng-container matColumnDef="id">
+      <mat-header-cell class="hide-on-small" *matHeaderCellDef mat-sort-header>ID</mat-header-cell>
+      <mat-cell class="hide-on-small" *matCellDef="let guest">{{ guest.id }}</mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="name">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>Nome</mat-header-cell>
+      <mat-cell *matCellDef="let guest">{{ guest.name }}</mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="email">
+      <mat-header-cell class="hide-on-small" *matHeaderCellDef>Email</mat-header-cell>
+      <mat-cell class="hide-on-small" *matCellDef="let guest">{{ guest.email }}</mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="phone">
+      <mat-header-cell class="hide-on-small" *matHeaderCellDef>Telefone</mat-header-cell>
+      <mat-cell class="hide-on-small" *matCellDef="let guest">{{ guest.phone }}</mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="companions">
+      <mat-header-cell *matHeaderCellDef>Qtde</mat-header-cell>
+      <mat-cell *matCellDef="let guest">{{ guest.companions }}</mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="isConfirmed">
+      <mat-header-cell *matHeaderCellDef>Confirmado?</mat-header-cell>
+      <mat-cell *matCellDef="let guest">
+        <span [class.confirmed]="guest.isConfirmed" [class.not-confirmed]="!guest.isConfirmed">
+          {{ guest.isConfirmed ? 'Sim' : 'Não' }}
+        </span>
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="acoes">
+      <mat-header-cell *matHeaderCellDef class="acoes-header">Ações</mat-header-cell>
+      <mat-cell *matCellDef="let guest" class="acoes-cell">
+        <div class="acoes-buttons">
+          <button mat-icon-button color="primary" (click)="editGuest(guest)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteGuest(guest)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </mat-cell>
+    </ng-container>
+
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+  </mat-table>
+
+  <mat-paginator [pageSize]="10" [pageSizeOptions]="[5, 10, 20]"></mat-paginator>
+
+</section>

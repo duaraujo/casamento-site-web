@@ -1,0 +1,71 @@
+.lista-presentes {
+  background: #fffaf4;
+  text-align: center;
+  padding: 60px 20px;
+
+  h2 {
+    color: #c67100;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .intro {
+    color: #555;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    font-size: 1.2rem;
+  }
+
+  .gift-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .gift-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      color: #c67100;
+      margin-bottom: 0.5rem;
+    }
+
+    .preco {
+      font-weight: bold;
+      margin: 0.5rem 0;
+      color: #444;
+    }
+
+    button {
+      margin-top: 0.5rem;
+    }
+  }
+}
+.comprado-label {
+  color: green;
+  font-weight: bold;
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+.barra-concluida {
+  height: 8px;
+  border-radius: 4px;
+}
+
+.mat-mdc-progress-bar {
+  --mdc-linear-progress-active-indicator-color: #4ea121;
+  --mdc-linear-progress-track-color: rgba(63, 81, 181, 0.25);
+}

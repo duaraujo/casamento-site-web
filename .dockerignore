@@ -1,0 +1,26 @@
+# Node dependencies - serão instaladas no build
+node_modules
+
+# Angular dist output (vai ser gerado no build)
+dist
+
+# IDEs / editores
+.vscode
+.idea
+
+# Sistema operacional / arquivos ocultos
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+
+# Logs e temporários
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Outros
+*.env
+*.log

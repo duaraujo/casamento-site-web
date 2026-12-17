@@ -1,0 +1,49 @@
+<h2 mat-dialog-title>Presentear com {{ data.titulo }}</h2>
+
+<mat-dialog-content>
+    <p class="descricao">{{ data.descricao }}</p>
+    <div class="valor">Valor: R$ {{ data.valor }}</div>
+
+    <div class="qrcode-area">
+        <qrcode [qrdata]="data.pixCode" ></qrcode>
+    </div>
+
+    <div class="pix-info">
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Pix Copia e Cola</mat-label>
+            <input matInput [value]="data.pixCode" readonly />
+        </mat-form-field>
+
+        <button mat-stroked-button color="primary" (click)="copiarCodigo()">
+            Copiar código Pix
+        </button>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button (click)="fechar()">Fechar</button>
+</mat-dialog-actions>
+
+
+<!--
+// ------------------- QRCode gerado pela API
+ <h1 mat-dialog-title>Presentear com{{ data.titulo }}</h1>
+<div mat-dialog-content>
+    <div class="valor">Valor: R$ {{ data.valor }}</div>
+    <div class="qrcode-area">
+        <img [src]="data.pixQrCodeBase64 ? 'data:image/png;base64,' + data.pixQrCodeBase64 : ''" alt="QR Code Pix" />
+
+    </div>
+    <p>Use seu app bancário para escanear o QRCode acima e realizar o pagamento via PIX.</p>
+
+    <mat-form-field appearance="fill" style="width:100%">
+        <mat-label>Código Pix (Copia e Cola)</mat-label>
+        <input matInput [value]="data.pixQrCodeText" readonly #pixInput>
+        <button mat-icon-button matSuffix (click)="copyCode(pixInput.value)">
+            <mat-icon>content_copy</mat-icon>
+        </button>
+    </mat-form-field>
+</div>
+<div mat-dialog-actions>
+    <button mat-button color="primary" mat-dialog-close>Fechar</button>
+</div> -->

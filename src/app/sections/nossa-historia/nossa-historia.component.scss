@@ -1,0 +1,133 @@
+/* ==========================
+   Seção Nossa História
+   ========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400&display=swap');
+
+
+.historia {
+  background: #fffaf4; /* Preenche todo o espaço da section */
+  padding: 30px 20px;
+  text-align: center;
+
+  h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #c67100;
+  }
+
+  .carousel-container {
+    position: relative;
+    max-width: 25%;
+    aspect-ratio: 9 / 9;
+    margin: 0 auto 2rem;
+    padding: 0 60px; /* espaço para o preview lateral */
+    //overflow: hidden; /* esconde excedentes fora do container */
+  }
+
+  .carousel-slide {
+    display: flex;
+    transition: transform 0.5s ease;
+
+    img {
+      width: 100%;
+      flex-shrink: 0;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+      object-fit: cover;
+    }
+  }
+
+  /* previews suaves nas laterais, unindo com o fundo da section */
+  .carousel-container::before,
+  .carousel-container::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 60px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .carousel-container::before {
+    left: 0;
+    background: linear-gradient(to right, #fffaf4 0%, transparent 100%);
+  }
+  .carousel-container::after {
+    right: 0;
+    background: linear-gradient(to left, #fffaf4 0%, transparent 100%);
+  }
+
+  /* botões de navegação */
+  .nav-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    color: #c04800;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+  }
+
+  .nav-button:hover {
+    background: #fff;
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .nav-button.left {
+    left: 10px;
+  }
+  .nav-button.right {
+    right: 10px;
+  }
+
+  /* texto de história abaixo do carousel */
+  .historia-texto {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    color: #444;
+  }
+
+
+.historia-intro {
+  font-family: 'Merriweather', serif;
+  font-weight: 300;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #4a4a4a;
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  padding: 1.5rem 2rem;
+  background: rgba(255, 250, 240, 0.9); // tom suave de fundo
+  border-left: 4px solid #c67100;      // detalhe tropical
+  border-radius: 8px;
+  text-align: justify;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+  @media (max-width: 768px) {
+    .carousel-container {
+      padding: 0 30px;
+      max-width: 100% !important;
+    }
+    .nav-button {
+      width: 32px;
+      height: 32px;
+      font-size: 1.2rem;
+    }
+    .historia-texto {
+      font-size: 1rem;
+    }
+  }
+}

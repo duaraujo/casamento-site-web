@@ -1,0 +1,28 @@
+
+ <section id="historia" class="section historia">
+  <h2>Nossa História</h2>
+  <p class="historia-intro">
+    Quando dizem que tudo tem o seu tempo certo, nossa história é a prova perfeita disso! Estudamos no mesmo colégio, frequentamos a mesma igreja e tínhamos tudo para nos conhecermos antes, mas o destino resolveu caprichar na expectativa e só nos juntou um pouco depois, com uma ajudinha das redes sociais.
+Nosso primeiro encontro foi no cinema do Studio5, e parece que deu tão certo que fizemos daquele lugar nosso ponto preferido! Foram incontáveis filmes, pipocas e momentos divertidos desde então.
+São sete anos juntos, vivendo histórias incríveis, descobrindo que gostamos das mesmas músicas, das mesmas festas, dos mesmos filmes... enfim, compartilhando gostos, sonhos e alegrias. Somos um casal que se completa: enquanto um planeja cada detalhe, o outro resolve tudo que precisar.
+Agora chegou o grande momento, e queremos compartilhar essa felicidade com vocês. Venham celebrar nosso casamento e receber junto conosco todas as bênçãos que Deus tem reservado para nossa união!
+  </p>
+  <div
+    class="carousel-container"
+    (mouseenter)="pauseAutoSlide()"
+    (mouseleave)="resumeAutoSlide()"
+  >
+    <button class="nav-button left" (click)="previousSlide()">❮</button>
+
+    <div class="carousel-slide">
+      <img
+        [src]="slides[slideAtual].src"
+        [alt]="slides[slideAtual].texto"
+      />
+    </div>
+
+    <button class="nav-button right" (click)="nextSlide()">❯</button>
+  </div>
+
+
+</section>

@@ -1,0 +1,52 @@
+<section id="confirmacao" class="section confirmacao">
+  <h2 class="titulo-confirmacao">Confirmação de Presença</h2>
+  <p class="subtexto">Preencha seus dados para confirmar sua presença no nosso casamento 💍</p>
+
+  <form [formGroup]="form" class="form-container">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nome</mat-label>
+      <input matInput formControlName="name" required/>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" type="email" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Telefone</mat-label>
+      <input matInput formControlName="phone" type="tel" />
+    </mat-form-field>
+
+    <mat-form-field *ngIf="maxCompanions > 0" appearance="outline" class="full-width">
+      <mat-label>Quantidade de acompanhantes</mat-label>
+      <mat-select formControlName="companions">
+        <mat-option *ngFor="let i of [].constructor(maxCompanions + 1); let idx = index" [value]="idx">
+          {{ idx }}
+        </mat-option>
+      </mat-select>
+      <mat-hint>Máximo permitido: {{ maxCompanions }}</mat-hint>
+    </mat-form-field>
+
+    <div class="checkbox-button-row">
+      <mat-checkbox formControlName="isConfirmed">Eu confirmo minha presença</mat-checkbox>
+
+      <div class="button-group">
+        <button (click)="refresh()" mat-mini-fab aria-label="Atualizar formulário" color="accent">
+          <mat-icon>refresh</mat-icon>
+        </button>
+
+        <button
+          mat-raised-button
+          [color]="guestFound ? 'accent' : 'primary'"
+          type="submit"
+          (click)="confirmar()"
+          [disabled]="form.invalid || loading"
+          class="botao-confirmar"
+        >
+          {{ guestFound ? (loading ? 'Enviando...' : 'Confirmar Presença') : (loading ? 'Buscando...' : 'Buscar Convidado') }}
+        </button>
+      </div>
+    </div>
+  </form>
+</section>

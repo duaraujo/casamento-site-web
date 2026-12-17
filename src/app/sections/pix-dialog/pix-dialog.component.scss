@@ -1,0 +1,56 @@
+.qrcode-area {
+  display: flex;
+  justify-content: center;
+  margin: 24px 0;
+}
+
+.pix-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.valor {
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.descricao {
+  font-style: italic;
+}
+
+
+// ------------------- QRCode gerado pela API
+
+// .qrcode-area {
+//   display: flex;
+//   justify-content: center;
+//   margin: 24px 0;
+
+//   img {
+//     max-width: 100%;
+//     max-height: 300px;
+//     height: auto;
+//     width: auto;
+//     object-fit: contain;
+//   }
+// }
+
+// .pix-info {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 12px;
+//   margin-top: 16px;
+// }
+
+// .valor {
+//   font-weight: bold;
+//   font-size: 18px;
+//   margin-bottom: 8px;
+// }
+
+// .descricao {
+//   font-style: italic;
+// }
